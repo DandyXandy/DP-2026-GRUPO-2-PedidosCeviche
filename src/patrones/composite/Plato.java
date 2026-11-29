@@ -18,6 +18,6 @@ public class Plato implements ItemMenu {
 
     @Override
     public void mostrar(String sangria) {
-        // TODO (integrante 1): imprimir "sangria + nombre + precio"
+        System.out.println(sangria + nombre + " - S/ " + precio);
     }
 }
