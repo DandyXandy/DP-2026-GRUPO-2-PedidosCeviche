@@ -3,6 +3,31 @@ import patrones.composite.*;
 
 public class Main {
     public static void main(String[] args) {
-       
+        // 1. Creamos platos individuales (hojas del patrón Composite)
+        Plato ceviche = new Plato("Ceviche Clásico", 28.00);
+        Plato chicharron = new Plato("Chicharrón de Pescado", 22.00);
+        Plato arrozMariscos = new Plato("Arroz con Mariscos", 32.00);
+        Plato jarraChicha = new Plato("Jarra de Chicha Morada", 15.00);
+        Plato lecheTigre = new Plato("Leche de Tigre", 18.00);
+
+        // 2. Construimos el Combo Personal con platos
+        Combo comboPersonal = new Combo("Combo Personal");
+        comboPersonal.agregar(ceviche);
+        comboPersonal.agregar(chicharron);
+
+        // 3. Construimos el Combo Familiar e incluimos el Combo Personal dentro de él
+        Combo comboFamiliar = new Combo("Combo Familiar");
+        comboFamiliar.agregar(comboPersonal); // Combo anidado dentro de otro Combo
+        comboFamiliar.agregar(arrozMariscos);
+        comboFamiliar.agregar(jarraChicha);
+
+        // 4. Creamos el Pedido y agregamos el Combo Familiar (y un plato suelto opcional)
+        Pedido pedido = new Pedido();
+        pedido.agregar(comboFamiliar);
+        pedido.agregar(lecheTigre);
+
+        // 5. Mostramos el contenido del pedido y comprobamos su total
+        pedido.mostrar();
+        System.out.printf("Total obtenido con pedido.total(): S/ %.2f%n", pedido.total());
     }
 }
