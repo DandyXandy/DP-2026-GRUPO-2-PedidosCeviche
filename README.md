@@ -1,4 +1,4 @@
-# DP-2026-Grupo5-PedidosCeviche
+# DP-2026-Grupo2-PedidosCeviche
 
 Proyecto final de **Diseño de Patrones** (UTP, 2026-2) — Patrón aplicado: **Composite**.
 Sistema de pedidos de una cevichería donde un pedido puede contener platos,
@@ -12,7 +12,7 @@ bebidas, postres y combos (y combos dentro de otros combos).
 | Any Yanela Raymundo Ancajima | U24252130 | @AnyRaymundo | ItemMenu y hojas (Plato, Bebida, Postre) |
 | Diego Armando Prieto Chavez | U24232045 | @DiegoAPCh | Combo (Composite) |
 
-**Grupo:** 5
+**Grupo:** 2
 
 ## Problema que resuelve
 Una cevichería vende platos sueltos y combos. Los combos pueden contener platos
