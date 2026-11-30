@@ -1,0 +1,21 @@
+digraph G {
+  rankdir=BT; fontname="Helvetica"; nodesep=0.5; ranksep=0.7;
+  node [shape=record, fontname="Helvetica", fontsize=11, style=filled];
+  edge [fontname="Helvetica", fontsize=10];
+
+  ItemMenu [fillcolor="#FFF3DC", label="{«interface»\nItemMenu  (COMPONENT)|+ getNombre(): String\l+ getPrecio(): double\l+ mostrar(sangria: String): void\l}"];
+  Plato  [fillcolor="#E8F4F4", label="{Plato  (LEAF)|- nombre: String\l- precio: double\l|+ getPrecio(): double\l+ mostrar(sangria: String)\l}"];
+  Bebida [fillcolor="#E8F4F4", label="{Bebida  (LEAF)|- nombre: String\l- precio: double\l|+ getPrecio(): double\l+ mostrar(sangria: String)\l}"];
+  Postre [fillcolor="#E8F4F4", label="{Postre  (LEAF)|- nombre: String\l- precio: double\l|+ getPrecio(): double\l+ mostrar(sangria: String)\l}"];
+  Combo  [fillcolor="#E3EEFB", label="{Combo  (COMPOSITE)|- nombre: String\l- hijos: List\<ItemMenu\>\l|+ agregar(ItemMenu)\l+ quitar(ItemMenu)\l+ getPrecio(): double  «suma recursiva»\l+ mostrar(sangria: String)\l}"];
+  Pedido [fillcolor="#FCEBEB", label="{Pedido  (CLIENT)|- items: List\<ItemMenu\>\l|+ agregar(ItemMenu)\l+ total(): double\l+ mostrar()\l}"];
+  Main   [fillcolor="#F2F2F2", label="{Main  (CLIENT)|+ main(args)\l}"];
+
+  Plato  -> ItemMenu [arrowhead=empty, style=dashed];
+  Bebida -> ItemMenu [arrowhead=empty, style=dashed];
+  Postre -> ItemMenu [arrowhead=empty, style=dashed];
+  Combo  -> ItemMenu [arrowhead=empty, style=dashed];
+  Combo  -> ItemMenu [dir=both, arrowhead=vee, arrowtail=odiamond, label="hijos 0..*", constraint=false];
+  Pedido -> ItemMenu [arrowhead=vee, label="usa"];
+  Main   -> Pedido   [arrowhead=vee, label="crea"];
+}
