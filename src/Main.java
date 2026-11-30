@@ -7,7 +7,7 @@ public class Main {
         Plato ceviche = new Plato("Ceviche Clásico", 28.00);
         Plato chicharron = new Plato("Chicharrón de Pescado", 22.00);
         Plato arrozMariscos = new Plato("Arroz con Mariscos", 32.00);
-        Plato jarraChicha = new Plato("Jarra de Chicha Morada", 15.00);
+        Bebida jarraChicha = new Bebida("Jarra de Chicha Morada", 15.00);
         Plato lecheTigre = new Plato("Leche de Tigre", 18.00);
 
         // 2. Construimos el Combo Personal con platos
