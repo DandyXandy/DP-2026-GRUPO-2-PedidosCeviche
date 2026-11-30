@@ -11,21 +11,37 @@ public class Combo implements ItemMenu {
     private final String nombre;
     private final List<ItemMenu> hijos = new ArrayList<>();
 
-    public Combo(String nombre) { this.nombre = nombre; }
+    public Combo(String nombre) {
+        this.nombre = nombre;
+    }
 
-    public void agregar(ItemMenu item) { hijos.add(item); }
-    public void quitar(ItemMenu item) { hijos.remove(item); }
+    public void agregar(ItemMenu item) {
+        hijos.add(item);
+    }
 
-    @Override public String getNombre() { return nombre; }
+    public void quitar(ItemMenu item) {
+        hijos.remove(item);
+    }
+
+    @Override
+    public String getNombre() {
+        return nombre;
+    }
 
     @Override
     public double getPrecio() {
-        // TODO (integrante 2): sumar el precio de TODOS los hijos (recursión)
-        return 0;
+        double total = 0;
+        for (ItemMenu hijo : hijos) {
+            total += hijo.getPrecio();
+        }
+        return total;
     }
 
     @Override
     public void mostrar(String sangria) {
-        // TODO (integrante 3): imprimir el combo y luego cada hijo con más sangría
+        System.out.println(sangria + "+ " + nombre + " - S/ " + getPrecio());
+        for (ItemMenu hijo : hijos) {
+            hijo.mostrar(sangria + "  ");
+        }
     }
 }
