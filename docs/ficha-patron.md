@@ -19,7 +19,7 @@ para calcular el total y mostrar el detalle, y cada tipo nuevo obliga a modifica
 | Rol | Clase | Responsabilidad |
 |---|---|---|
 | Component | `ItemMenu` | Interfaz común: `getNombre()`, `getPrecio()`, `mostrar(String sangria)` |
-| Leaf | `Plato`, `Bebida`, `Postre` | Elemento simple, sin hijos. Devuelve su propio precio |
+| Leaf | `Plato`, `Bebida`, `Postre`, `Entrada` | Elemento simple, sin hijos. Devuelve su propio precio |
 | Composite | `Combo` | Guarda una lista de `ItemMenu` (hojas u otros combos). Su precio es la suma de los precios de sus hijos |
 | Client | `Pedido`, `Main` | Trabaja solo con `ItemMenu`; no sabe si es hoja o combo |
 
@@ -30,13 +30,15 @@ llega a las hojas, que devuelven su precio directamente.
 
 ```
 Pedido.total()
- └─ Combo Familiar.getPrecio()   = 50 + 32 + 15 = 97
-     ├─ Combo Personal.getPrecio() = 28 + 22     = 50
+ └─ Combo Familiar.getPrecio()   = 64 + 32 + 15 + 10 = 121
+     ├─ Combo Personal.getPrecio() = 28 + 22 + 14     = 64
      │   ├─ Ceviche Clásico  28
-     │   └─ Chicharrón       22
+     │   ├─ Chicharrón       22
+     │   └─ Causa limeña     14
      ├─ Arroz con Mariscos 32
-     └─ Jarra de Chicha    15
- + Leche de Tigre 18         → total = 97 + 18 = 115
+     ├─ Jarra de Chicha    15
+     └─ Mazamorra Morada   10
+ + Leche de Tigre 18         → total = 121 + 18 = 139
 ```
 
 ## Ventajas

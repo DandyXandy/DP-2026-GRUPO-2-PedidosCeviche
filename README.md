@@ -30,7 +30,7 @@ cada vez que aparece un nuevo tipo de combo.
 | Rol del patrón | Clase |
 |---|---|
 | Component | `ItemMenu` (interfaz) |
-| Leaf | `Plato`, `Bebida`, `Postre` |
+| Leaf | `Plato`, `Bebida`, `Postre`, `Entrada` |
 | Composite | `Combo` |
 | Client | `Pedido` / `Main` |
 
@@ -50,8 +50,9 @@ src/
     ├── Plato.java                 # Leaf
     ├── Bebida.java                # Leaf
     ├── Postre.java                # Leaf
+    ├── Entrada.java               # Leaf
     └── Combo.java                 # Composite
-docs/                              # diagrama, ficha del patrón, antes/después, presentación 50 %
+docs/                              # diagrama, ficha del patrón, antes/después, capturas y presentaciones
 ```
 
 ## Cómo compilar y ejecutar
@@ -66,26 +67,32 @@ java -Dfile.encoding=UTF-8 -cp out Main
 ## Resultado de la ejecución
 ```
 === DETALLE DEL PEDIDO ===
-  + Combo Familiar - S/ 97.0
-    + Combo Personal - S/ 50.0
+  + Combo Familiar - S/ 121.0
+    + Combo Personal - S/ 64.0
       Ceviche Clásico - S/ 28.0
       Chicharrón de Pescado - S/ 22.0
+      Causa limeña - S/ 14.0
     Arroz con Mariscos - S/ 32.0
     Jarra de Chicha Morada - S/ 15.0
+    Mazamorra Morada - S/ 10.0
   Leche de Tigre - S/ 18.0
-Total del pedido: S/ 115,00
-Total obtenido con pedido.total(): S/ 115,00
+Total del pedido: S/ 139,00
+Total obtenido con pedido.total(): S/ 139,00
 ```
-El Combo Personal (S/ 50) está dentro del Combo Familiar (S/ 97), y el total del
-pedido (S/ 115) se calcula sin que `Pedido` pregunte el tipo de cada ítem.
+Las líneas con `+` son combos y muestran su **subtotal**, que ya incluye lo que
+tienen dentro: el Combo Personal (S/ 64) está dentro del Combo Familiar (S/ 121).
+El total del pedido (S/ 139 = 121 + 18) se calcula sin que `Pedido` pregunte el
+tipo de cada ítem.
 
-## Estado (avance 80 %)
+## Capturas de pantalla
+![Ejecución del programa](docs/captura-ejecucion.png)
+
+## Estado (versión final)
 - [x] Repositorio y estructura inicial
-- [x] Diagrama de clases preliminar
-- [x] `ItemMenu` (Component) y hojas `Plato`, `Bebida`, `Postre`
+- [x] Diagrama de clases actualizado con los roles del patrón
+- [x] `ItemMenu` (Component) y hojas `Plato`, `Bebida`, `Postre`, `Entrada`
 - [x] `Combo` (Composite) con `getPrecio()` y `mostrar()` recursivos
 - [x] `Pedido` (Client) con `total()` y `mostrar()` sin `instanceof`
 - [x] `Main` con combo anidado
 - [x] Documentación: ficha del patrón y comparación antes/después
-- [ ] Extensión: `ComboConDescuento` (nuevo tipo de combo sin tocar `Pedido`)
-- [ ] Informe final y presentación final
+- [x] Programa probado: compila y se ejecuta sin errores
