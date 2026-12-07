@@ -9,6 +9,7 @@ digraph G {
   Postre [fillcolor="#E8F4F4", label="{Postre  (LEAF)|- nombre: String\l- precio: double\l|+ getPrecio(): double\l+ mostrar(sangria: String)\l}"];
   Entrada [fillcolor="#E8F4F4", label="{Entrada  (LEAF)|- nombre: String\l- precio: double\l|+ getPrecio(): double\l+ mostrar(sangria: String)\l}"];
   Combo  [fillcolor="#E3EEFB", label="{Combo  (COMPOSITE)|- nombre: String\l- hijos: List\<ItemMenu\>\l|+ agregar(ItemMenu)\l+ quitar(ItemMenu)\l+ getPrecio(): double  «suma recursiva»\l+ mostrar(sangria: String)\l}"];
+  ComboConDescuento [fillcolor="#E3EEFB", label="{ComboConDescuento  (COMPOSITE)|- descuento: double\l|+ getPrecio(): double  «precio × (1 - descuento)»\l}"];
   Pedido [fillcolor="#FCEBEB", label="{Pedido  (CLIENT)|- items: List\<ItemMenu\>\l|+ agregar(ItemMenu)\l+ total(): double\l+ mostrar()\l}"];
   Main   [fillcolor="#F2F2F2", label="{Main  (CLIENT)|+ main(args)\l}"];
 
@@ -18,6 +19,7 @@ digraph G {
   Entrada -> ItemMenu [arrowhead=empty, style=dashed];
   Combo  -> ItemMenu [arrowhead=empty, style=dashed];
   Combo  -> ItemMenu [dir=both, arrowhead=vee, arrowtail=odiamond, label="hijos 0..*", constraint=false];
+  ComboConDescuento -> Combo [arrowhead=empty];
   Pedido -> ItemMenu [arrowhead=vee, label="usa"];
   Main   -> Pedido   [arrowhead=vee, label="crea"];
 }

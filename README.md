@@ -31,7 +31,7 @@ cada vez que aparece un nuevo tipo de combo.
 |---|---|
 | Component | `ItemMenu` (interfaz) |
 | Leaf | `Plato`, `Bebida`, `Postre`, `Entrada` |
-| Composite | `Combo` |
+| Composite | `Combo`, `ComboConDescuento` |
 | Client | `Pedido` / `Main` |
 
 Más detalle en [`docs/ficha-patron.md`](docs/ficha-patron.md) y en la
@@ -51,7 +51,8 @@ src/
     ├── Bebida.java                # Leaf
     ├── Postre.java                # Leaf
     ├── Entrada.java               # Leaf
-    └── Combo.java                 # Composite
+    ├── Combo.java                 # Composite
+    └── ComboConDescuento.java     # Composite con descuento (extiende Combo)
 docs/                              # diagrama, ficha del patrón, antes/después, capturas y presentaciones
 ```
 
@@ -76,13 +77,19 @@ java -Dfile.encoding=UTF-8 -cp out Main
     Jarra de Chicha Morada - S/ 15.0
     Mazamorra Morada - S/ 10.0
   Leche de Tigre - S/ 18.0
-Total del pedido: S/ 139,00
-Total obtenido con pedido.total(): S/ 139,00
+  + Promo - S/ 57.6
+    + Combo Personal - S/ 64.0
+      Ceviche Clásico - S/ 28.0
+      Chicharrón de Pescado - S/ 22.0
+      Causa limeña - S/ 14.0
+Total del pedido: S/ 196,60
+Total obtenido con pedido.total(): S/ 196,60
 ```
 Las líneas con `+` son combos y muestran su **subtotal**, que ya incluye lo que
-tienen dentro: el Combo Personal (S/ 64) está dentro del Combo Familiar (S/ 121).
-El total del pedido (S/ 139 = 121 + 18) se calcula sin que `Pedido` pregunte el
-tipo de cada ítem.
+tienen dentro. El Combo Personal (S/ 64) está dentro del Combo Familiar (S/ 121) y
+también dentro de la Promo, que es un `ComboConDescuento` (10 %): 64 × 0,90 = 57,6.
+El total (121 + 18 + 57,6 = S/ 196,60) se calcula sin que `Pedido` pregunte el tipo
+de cada ítem ni conozca el descuento.
 
 ## Capturas de pantalla
 ![Ejecución del programa](docs/captura-ejecucion.png)
@@ -95,4 +102,6 @@ tipo de cada ítem.
 - [x] `Pedido` (Client) con `total()` y `mostrar()` sin `instanceof`
 - [x] `Main` con combo anidado
 - [x] Documentación: ficha del patrón y comparación antes/después
+- [x] Extensión: `ComboConDescuento` (nuevo tipo de combo sin modificar `Pedido`)
 - [x] Programa probado: compila y se ejecuta sin errores
+- [x] Versión final etiquetada `v1.0`
