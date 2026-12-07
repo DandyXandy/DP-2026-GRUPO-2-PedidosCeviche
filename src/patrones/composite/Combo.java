@@ -15,7 +15,16 @@ public class Combo implements ItemMenu {
         this.nombre = nombre;
     }
 
+    /**
+     * Agrega un ítem al combo validando que no sea nulo ni el propio combo,
+     * evitando recursión infinita en getPrecio() y mostrar().
+     *
+     * @throws IllegalArgumentException si item es null o es este mismo combo
+     */
     public void agregar(ItemMenu item) {
+        if (item == null) {
+            throw new IllegalArgumentException("El ítem no puede ser nulo.");
+        }
         if (item == this) {
             throw new IllegalArgumentException("Un combo no puede agregarse a sí mismo.");
         }
