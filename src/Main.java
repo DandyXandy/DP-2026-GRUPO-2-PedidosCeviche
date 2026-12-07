@@ -9,11 +9,13 @@ public class Main {
         Plato arrozMariscos = new Plato("Arroz con Mariscos", 32.00);
         Bebida jarraChicha = new Bebida("Jarra de Chicha Morada", 15.00);
         Plato lecheTigre = new Plato("Leche de Tigre", 18.00);
+        Entrada causa = new Entrada("Causa limeña", 14.00);
 
         // 2. Construimos el Combo Personal con platos
         Combo comboPersonal = new Combo("Combo Personal");
         comboPersonal.agregar(ceviche);
         comboPersonal.agregar(chicharron);
+        comboPersonal.agregar(causa);
 
         // 3. Construimos el Combo Familiar e incluimos el Combo Personal dentro de él
         Combo comboFamiliar = new Combo("Combo Familiar");
