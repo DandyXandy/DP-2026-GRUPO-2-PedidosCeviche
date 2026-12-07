@@ -16,6 +16,9 @@ public class Combo implements ItemMenu {
     }
 
     public void agregar(ItemMenu item) {
+        if (item == this) {
+            throw new IllegalArgumentException("Un combo no puede agregarse a sí mismo.");
+        }
         hijos.add(item);
     }
 
